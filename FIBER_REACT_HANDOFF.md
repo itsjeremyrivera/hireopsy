@@ -1,12 +1,12 @@
 # Fiber UI: Angular → React handoff
 
-This document turns the Fiber UI adaptation inside Hireopsy into a concrete brief for building an official React package with Angular parity and complete documentation.
+This document turns the Fiber UI adaptation inside ApplyPulse into a concrete brief for building an official React package with Angular parity and complete documentation.
 
 ## Objective
 
 Create `@fiber-ui/react`: a framework-native React implementation of Fiber UI that shares Fiber's semantic tokens, visual language, accessibility expectations, density system, and component behavior with `@fiber-ui/angular`.
 
-The Hireopsy code is a useful working reference, but it is intentionally app-local. It is not the canonical React package and should not be published as-is.
+The ApplyPulse code is a useful working reference, but it is intentionally app-local. It is not the canonical React package and should not be published as-is.
 
 ## Sources of truth
 
@@ -16,16 +16,16 @@ Use these references in this order:
 2. Angular component behavior: `projects/fiber/src/lib/<component>/<component>.ts`
 3. Shared tokens: `projects/fiber/src/styles/tokens.css`
 4. Existing Angular docs, examples, and tests
-5. Hireopsy React reference: `src/components/fiber/index.tsx`
-6. Hireopsy Fiber styling: `src/app/globals.css`
+5. ApplyPulse React reference: `src/components/fiber/index.tsx`
+6. ApplyPulse Fiber styling: `src/app/globals.css`
 
-If Hireopsy and Angular differ, preserve the Angular public contract unless the change is intentionally documented as a cross-framework Fiber API improvement.
+If ApplyPulse and Angular differ, preserve the Angular public contract unless the change is intentionally documented as a cross-framework Fiber API improvement.
 
-Do not move Hireopsy product tokens such as `--hireopsy-signal` into Fiber. Product branding belongs to the consumer; Fiber should expose semantic extension points.
+Do not move ApplyPulse product tokens such as `--apply-pulse-signal` into Fiber. Product branding belongs to the consumer; Fiber should expose semantic extension points.
 
 ## Existing React reference
 
-Hireopsy currently exercises these primitives:
+ApplyPulse currently exercises these primitives:
 
 | React reference | Current contract | Official package target |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Hireopsy currently exercises these primitives:
 | `FbDialog` | Controlled open state, title, description, content, footer, Escape/backdrop close | Add complete focus management and composable slots |
 | `FbProgress` | Determinate value/max progress bar | Confirm naming and add accessible labeling/indeterminate behavior if Angular supports it |
 
-The Angular public API also includes Alert, Checkbox, Radio Group, Theme, Theme Service, and Theme Lab. Those are part of the initial React parity milestone even if Hireopsy does not yet use them.
+The Angular public API also includes Alert, Checkbox, Radio Group, Theme, Theme Service, and Theme Lab. Those are part of the initial React parity milestone even if ApplyPulse does not yet use them.
 
 ## Cross-framework API rules
 
@@ -102,7 +102,7 @@ Requirements:
 
 - Keep token names semantic: surfaces, content, borders, focus, status, spacing, radius, elevation, typography, motion, and density.
 - Verify light and dark themes side by side against the Angular examples.
-- Support Fiber density modes consistently; do not hard-code Hireopsy spacing.
+- Support Fiber density modes consistently; do not hard-code ApplyPulse spacing.
 - Preserve visible focus rings and `prefers-reduced-motion` behavior.
 - Expose state through stable classes or `data-*` attributes so consumers can extend components without replacing their structure.
 - Document which tokens are safe for product-level overrides.
@@ -165,7 +165,7 @@ A component is complete only when it:
 - Works in dark/light themes and every supported density
 - Has complete public documentation and migration examples
 - Is exported from the package without unnecessary bundle cost
-- Has no Hireopsy-specific product styles or assumptions
+- Has no ApplyPulse-specific product styles or assumptions
 
 Before publishing, decide and document Fiber's license. The current Angular package metadata is `UNLICENSED`; the React package should not be released publicly with an accidental or conflicting license.
 
@@ -174,11 +174,11 @@ Before publishing, decide and document Fiber's license. The current Angular pack
 ```text
 Build an official @fiber-ui/react package with behavioral and visual parity to the existing @fiber-ui/angular design system.
 
-Read FIBER_REACT_HANDOFF.md first. Treat the Angular public API, component sources, tests, docs, and projects/fiber/src/styles/tokens.css as canonical. Use Hireopsy's src/components/fiber/index.tsx and Fiber-related styles in src/app/globals.css only as a working React reference, not as production package architecture.
+Read FIBER_REACT_HANDOFF.md first. Treat the Angular public API, component sources, tests, docs, and projects/fiber/src/styles/tokens.css as canonical. Use ApplyPulse's src/components/fiber/index.tsx and Fiber-related styles in src/app/globals.css only as a working React reference, not as production package architecture.
 
 Implement the package as framework-native React + TypeScript with no Angular runtime. Share framework-neutral semantic tokens, support dark/light themes and every Fiber density, use idiomatic controlled/uncontrolled props, forward refs, preserve native form behavior, and meet the accessibility acceptance criteria in the handoff.
 
 Start with the package foundation and core parity set: Button, Card, Badge, Input, Select, Textarea, Switch, Checkbox, Radio Group, Alert, Dialog, and theme utilities. Keep one component per module with tree-shakeable exports. Add Storybook/docs, Angular-to-React side-by-side migration examples, Vitest/React Testing Library coverage, axe and keyboard tests, Playwright visual tests, and a parity matrix.
 
-Do not copy Hireopsy branding tokens into Fiber. Flag any Angular API inconsistency before changing the cross-framework contract. Do not publish until Fiber's license and package metadata are explicitly decided. At handoff, provide build/test results, the parity matrix, remaining gaps, and a release recommendation.
+Do not copy ApplyPulse branding tokens into Fiber. Flag any Angular API inconsistency before changing the cross-framework contract. Do not publish until Fiber's license and package metadata are explicitly decided. At handoff, provide build/test results, the parity matrix, remaining gaps, and a release recommendation.
 ```

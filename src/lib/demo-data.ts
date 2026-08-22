@@ -1,4 +1,4 @@
-import type { IngestionItem, JobApplication, ResumeVersion } from "@/types/hireopsy";
+import type { IngestionItem, JobApplication, ResumeVersion } from "@/types/apply-pulse";
 
 export const demoResumeVersions: ResumeVersion[] = [
   {

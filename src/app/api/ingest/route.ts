@@ -1,4 +1,4 @@
-import { applicationStatuses, type ApplicationStatus } from "@/types/hireopsy";
+import { applicationStatuses, type ApplicationStatus } from "@/types/apply-pulse";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";

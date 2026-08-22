@@ -38,7 +38,7 @@ import {
   type JobApplication,
   type ResumeVersion,
   type RoleLevel,
-} from "@/types/hireopsy";
+} from "@/types/apply-pulse";
 
 type View = "overview" | "applications" | "resumes" | "inbox" | "analytics";
 type StatusFilter = "all" | "active" | "rejected" | "interview" | "offer";
@@ -157,7 +157,7 @@ function ApplicationTable({
   );
 }
 
-export function HireopsyApp() {
+export function ApplyPulseApp() {
   const supabase = useMemo(() => createClient(), []);
   const [view, setView] = useState<View>("overview");
   const [applications, setApplications] = useState<JobApplication[]>(demoApplications);
@@ -182,7 +182,7 @@ export function HireopsyApp() {
         return;
       }
       try {
-        const stored = localStorage.getItem("hireopsy-demo-state:v1");
+        const stored = localStorage.getItem("apply-pulse-demo-state:v1") ?? localStorage.getItem("hireopsy-demo-state:v1");
         if (stored) {
           const parsed = JSON.parse(stored) as { applications?: JobApplication[]; resumes?: ResumeVersion[]; ingestions?: IngestionItem[]; theme?: "dark" | "light" };
           if (parsed.applications) setApplications(parsed.applications);
@@ -202,7 +202,7 @@ export function HireopsyApp() {
     document.documentElement.dataset.fbTheme = theme;
     if (!hydrated || supabase) return;
     try {
-      localStorage.setItem("hireopsy-demo-state:v1", JSON.stringify({ applications, resumes, ingestions, theme }));
+      localStorage.setItem("apply-pulse-demo-state:v1", JSON.stringify({ applications, resumes, ingestions, theme }));
     } catch {
       // Demo mode remains usable when browser storage is disabled or full.
     }
@@ -370,9 +370,9 @@ export function HireopsyApp() {
   }
 
   return (
-    <div className="hireopsy-shell">
+    <div className="apply-pulse-shell">
       <aside className="sidebar" aria-label="Primary navigation">
-        <div className="brand"><span className="brand-mark">H.</span><span className="brand-copy"><strong>Hireopsy</strong><span>Outcome intelligence</span></span></div>
+        <div className="brand"><span className="brand-mark">A.</span><span className="brand-copy"><strong>ApplyPulse</strong><span>Outcome intelligence</span></span></div>
         <p className="nav-section-label">Workspace</p>
         <nav className="nav-list">
           {navItems.map((item) => {
@@ -454,7 +454,7 @@ function Overview({ applications, resumes, metrics, onOpen, onAdd }: { applicati
   const max = Math.max(metrics.total, 1);
   return (
     <>
-      <PageHeading eyebrow="Outcome intelligence" title="Know what is actually getting you interviews." description="Hireopsy turns applications, rejections, screenshots, and resume variants into evidence you can act on—not another list of jobs you forgot about." action={<FbButton onClick={onAdd}><Plus size={15} />Track application</FbButton>} />
+      <PageHeading eyebrow="Outcome intelligence" title="Know what is actually getting you interviews." description="ApplyPulse turns applications, rejections, screenshots, and resume variants into evidence you can act on—not another list of jobs you forgot about." action={<FbButton onClick={onAdd}><Plus size={15} />Track application</FbButton>} />
       <div className="metrics-grid">{metricCards.map(([label, value, foot]) => <FbCard key={label} className="metric-card"><div className="metric-top"><span>{label}</span><Activity size={13} /></div><div className="metric-value">{value}</div><div className="metric-foot">{foot}</div></FbCard>)}</div>
       <div className="section-heading"><div><h3>Application funnel</h3><p>Conversion from submitted application to offer</p></div><FbBadge>Seeded data</FbBadge></div>
       <div className="overview-grid">
@@ -473,7 +473,7 @@ function Overview({ applications, resumes, metrics, onOpen, onAdd }: { applicati
 function ResumeTests({ applications, performance }: { applications: JobApplication[]; performance: ReturnType<typeof getResumePerformance> }) {
   return (
     <>
-      <PageHeading eyebrow="Resume experiments" title="Compare versions, not hunches." description="Hireopsy measures screens and interviews per resume while keeping role level, ATS, source, and posting age visible as confounding variables." action={<FbButton variant="secondary"><Plus size={15} />New version</FbButton>} />
+      <PageHeading eyebrow="Resume experiments" title="Compare versions, not hunches." description="ApplyPulse measures screens and interviews per resume while keeping role level, ATS, source, and posting age visible as confounding variables." action={<FbButton variant="secondary"><Plus size={15} />New version</FbButton>} />
       <div className="resume-grid">{performance.map((resume) => <FbCard key={resume.id} className="resume-card" variant="interactive"><div className={`resume-preview ${resume.kind}`}><div className="fake-resume-name">Product Designer</div><div className="fake-resume-line"/><div className="fake-resume-line short"/><div className="fake-resume-columns"><div className="fake-resume-block"/><div className="fake-resume-block"/></div></div><div className="resume-body"><div className="resume-title-row"><h3>{resume.name}</h3><FbBadge tone={resume.applications ? "solid" : "neutral"}>{resume.kind}</FbBadge></div><div className="resume-metrics"><div className="resume-metric"><span>Applications</span><strong>{resume.applications}</strong></div><div className="resume-metric"><span>Screen rate</span><strong>{resume.responseRate === null ? "—" : `${resume.responseRate}%`}</strong></div><div className="resume-metric"><span>Interview rate</span><strong>{resume.interviewRate === null ? "—" : `${resume.interviewRate}%`}</strong></div></div></div></FbCard>)}</div>
       <div className="insight-strip"><Info size={16} /><p><strong>No winner yet.</strong> A/B claims need comparable cohorts. The current data has {applications.length} dark applications and no light or tailored applications.</p></div>
       <div className="section-heading"><div><h3>Experiment quality</h3><p>Guardrails for interpreting resume performance</p></div></div>

@@ -40,12 +40,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
   }
 
   if (!supabase) return children;
-  if (checking) return <div className="auth-shell"><div className="auth-brand"><span className="brand-mark">H.</span><strong>Hireopsy</strong></div><span className="mono">Opening workspace…</span></div>;
+  if (checking) return <div className="auth-shell"><div className="auth-brand"><span className="brand-mark">A.</span><strong>ApplyPulse</strong></div><span className="mono">Opening workspace…</span></div>;
   if (user) return children;
 
   return (
     <div className="auth-shell">
-      <div className="auth-brand"><span className="brand-mark">H.</span><strong>Hireopsy</strong><FbBadge tone="positive">Open source</FbBadge></div>
+      <div className="auth-brand"><span className="brand-mark">A.</span><strong>ApplyPulse</strong><FbBadge tone="positive">Open source</FbBadge></div>
       <FbCard className="auth-card" variant="raised">
         <p className="eyebrow">Outcome intelligence</p>
         <h1>{mode === "signin" ? "Welcome back." : "Start your evidence trail."}</h1>
@@ -56,7 +56,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
           {message ? <div className="auth-message" role="status">{message}</div> : null}
           <FbButton type="submit" size="lg" loading={loading}>{mode === "signin" ? "Sign in" : "Create account"}</FbButton>
         </form>
-        <div className="auth-switch"><span>{mode === "signin" ? "New to Hireopsy?" : "Already have an account?"}</span><FbButton variant="link" size="sm" onClick={() => { setMode((current) => current === "signin" ? "signup" : "signin"); setMessage(""); }}>{mode === "signin" ? "Create account" : "Sign in"}</FbButton></div>
+        <div className="auth-switch"><span>{mode === "signin" ? "New to ApplyPulse?" : "Already have an account?"}</span><FbButton variant="link" size="sm" onClick={() => { setMode((current) => current === "signin" ? "signup" : "signin"); setMessage(""); }}>{mode === "signin" ? "Create account" : "Sign in"}</FbButton></div>
       </FbCard>
       <p className="auth-foot">Private evidence stays scoped to your account through Supabase row-level security.</p>
     </div>

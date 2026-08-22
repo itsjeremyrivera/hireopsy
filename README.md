@@ -1,14 +1,14 @@
-# Hireopsy
+# ApplyPulse
 
 > **Know what is actually getting you interviews.**
 
-Hireopsy is an open-source application-outcome and resume-testing dashboard. It turns job applications, status emails, rejection screenshots, resume variants, and hiring signals into evidence you can use.
+ApplyPulse is an open-source application-outcome and resume-testing dashboard. It turns job applications, status emails, rejection screenshots, resume variants, and hiring signals into evidence you can use.
 
 This is not another “save a job and forget it” tracker. The core question is: **which resume, role strategy, source, ATS, and timing variables are moving you toward a human conversation?**
 
 ## Name change
 
-The working name was **Jobopsy** (job + autopsy). An implementation-time search surfaced an existing JOBOPSY venture/company name, so the project changed to **Hireopsy** (hire + autopsy) on August 22, 2026. The product idea and open-source vision are unchanged.
+The early working names **Jobopsy** and **Hireopsy** were retired because the autopsy metaphor could make a helpful career product feel unnecessarily morbid. The project became **ApplyPulse** on August 22, 2026: a more positive name centered on measuring application momentum and response signals. A search at the time of the change found no comparable job-tracking product using the name.
 
 ## MVP
 
@@ -47,7 +47,7 @@ The ingestion endpoint currently ships with a deterministic filename classifier 
 
 ### Why Fiber instead of shadcn/ui?
 
-Fiber is the project owner’s design system. The canonical Fiber package is currently Angular-first, so Hireopsy includes an app-local React adaptation of its actual semantic token, density, motion, focus, button, card, badge, field, switch, and dialog contracts. It is intentionally a reference implementation—not a claim that the Angular package runs in React and not a standalone Fiber distribution.
+Fiber is the project owner’s design system. The canonical Fiber package is currently Angular-first, so ApplyPulse includes an app-local React adaptation of its actual semantic token, density, motion, focus, button, card, badge, field, switch, and dialog contracts. It is intentionally a reference implementation—not a claim that the Angular package runs in React and not a standalone Fiber distribution.
 
 See the [Fiber Angular → React handoff](./FIBER_REACT_HANDOFF.md) for the component parity plan, API translation rules, accessibility and testing requirements, documentation checklist, and a ready-to-send brief for the agent building the official React package. Local primitive usage is documented in [`src/components/fiber`](./src/components/fiber/README.md).
 
@@ -56,8 +56,8 @@ See the [Fiber Angular → React handoff](./FIBER_REACT_HANDOFF.md) for the comp
 Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/itsjeremyrivera/hireopsy.git
-cd hireopsy
+git clone https://github.com/itsjeremyrivera/apply-pulse.git
+cd apply-pulse
 npm install
 cp .env.example .env.local
 npm run dev
@@ -65,7 +65,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-With empty Supabase values, Hireopsy starts in local demo mode and stores edits in the browser. That makes the public demo useful immediately without exposing credentials or personal inbox data.
+With empty Supabase values, ApplyPulse starts in local demo mode and stores edits in the browser. That makes the public demo useful immediately without exposing credentials or personal inbox data.
 
 ## Connect Supabase
 

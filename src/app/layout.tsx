@@ -14,18 +14,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Hireopsy — Job application outcome intelligence", template: "%s · Hireopsy" },
+  title: { default: "ApplyPulse — Job application outcome intelligence", template: "%s · ApplyPulse" },
   description: "Know what is actually getting you interviews. Track job outcomes, compare resume variants, and turn rejection evidence into signal.",
-  applicationName: "Hireopsy",
+  applicationName: "ApplyPulse",
   openGraph: {
-    title: "Hireopsy — Know what is actually getting you interviews.",
+    title: "ApplyPulse — Know what is actually getting you interviews.",
     description: "Open-source job application outcome intelligence for resume experiments.",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hireopsy dashboard" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ApplyPulse dashboard" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hireopsy — Know what is actually getting you interviews.",
+    title: "ApplyPulse — Know what is actually getting you interviews.",
     description: "Open-source job application outcome intelligence for resume experiments.",
     images: ["/opengraph-image"],
   },

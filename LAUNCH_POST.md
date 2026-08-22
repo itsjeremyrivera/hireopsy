@@ -4,7 +4,7 @@ I kept getting job rejection emails and asking the wrong question:
 
 “Is my resume broken?”
 
-So I built **Hireopsy**—an open-source dashboard that tracks applications, reads rejection evidence, compares resume versions, and shows what is actually producing recruiter screens and interviews.
+So I built **ApplyPulse**—an open-source dashboard that tracks applications, reads rejection evidence, compares resume versions, and shows what is actually producing recruiter screens and interviews.
 
 It tracks the variables most job trackers ignore: resume version, role level, ATS, source, posting age, recruiter outreach, portfolio views, and every event in the application timeline.
 

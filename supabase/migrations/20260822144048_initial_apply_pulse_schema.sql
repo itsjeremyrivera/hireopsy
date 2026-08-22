@@ -1,4 +1,4 @@
--- Hireopsy MVP schema (working name changed from Jobopsy after a conflict check)
+-- ApplyPulse MVP schema
 -- Every public table is user-owned, RLS-protected, and indexed on ownership/FK columns.
 
 create type public.application_status as enum (

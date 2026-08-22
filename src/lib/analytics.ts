@@ -1,4 +1,4 @@
-import { activeStatuses, type JobApplication, type ResumeVersion } from "@/types/hireopsy";
+import { activeStatuses, type JobApplication, type ResumeVersion } from "@/types/apply-pulse";
 
 export function getDashboardMetrics(applications: JobApplication[]) {
   return {
