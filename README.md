@@ -49,6 +49,8 @@ The ingestion endpoint currently ships with a deterministic filename classifier 
 
 Fiber is the project owner’s design system. The canonical Fiber package is currently Angular-first, so Hireopsy includes an app-local React adaptation of its actual semantic token, density, motion, focus, button, card, badge, field, switch, and dialog contracts. It is intentionally a reference implementation—not a claim that the Angular package runs in React and not a standalone Fiber distribution.
 
+See the [Fiber Angular → React handoff](./FIBER_REACT_HANDOFF.md) for the component parity plan, API translation rules, accessibility and testing requirements, documentation checklist, and a ready-to-send brief for the agent building the official React package. Local primitive usage is documented in [`src/components/fiber`](./src/components/fiber/README.md).
+
 ## Run locally
 
 Requirements: Node.js 20+ and npm.
