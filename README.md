@@ -6,6 +6,10 @@ ApplyPulse is an open-source application-outcome and resume-testing dashboard. I
 
 This is not another “save a job and forget it” tracker. The core question is: **which resume, role strategy, source, ATS, and timing variables are moving you toward a human conversation?**
 
+## Live demo
+
+Try ApplyPulse at [apply-pulse-khaki.vercel.app](https://apply-pulse-khaki.vercel.app). The public deployment starts in private browser-based demo mode, so you can explore the complete workflow without an account or shared personal data.
+
 ## Name change
 
 The early working names **Jobopsy** and **Hireopsy** were retired because the autopsy metaphor could make a helpful career product feel unnecessarily morbid. The project became **ApplyPulse** on August 22, 2026: a more positive name centered on measuring application momentum and response signals. A search at the time of the change found no comparable job-tracking product using the name.
@@ -150,3 +154,4 @@ MIT. See [LICENSE](./LICENSE).
 ## Launch copy
 
 A concise LinkedIn launch draft is in [LAUNCH_POST.md](./LAUNCH_POST.md).
+
