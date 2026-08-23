@@ -1,0 +1,121 @@
+import type { IngestionItem, JobApplication, ResumeVersion } from "@/types/apply-pulse";
+
+export const demoResumeVersions: ResumeVersion[] = [
+  {
+    id: "resume-dark",
+    name: "Dark",
+    kind: "dark",
+    createdAt: "2026-08-01",
+    notes: "Dark visual resume currently being tested.",
+  },
+  {
+    id: "resume-light",
+    name: "Light",
+    kind: "light",
+    createdAt: "2026-08-18",
+    notes: "Light ATS-safe comparison version.",
+  },
+  {
+    id: "resume-tailored",
+    name: "Tailored",
+    kind: "tailored",
+    createdAt: "2026-08-18",
+    notes: "Role-specific variants grouped for comparison.",
+  },
+];
+
+export const demoApplications: JobApplication[] = [
+  {
+    id: "app-rippling",
+    company: "Rippling",
+    role: "Product Design Lead, Design Systems",
+    status: "rejected",
+    resumeVersionId: "resume-dark",
+    source: "Company site",
+    ats: "Unknown",
+    roleLevel: "lead",
+    appliedAt: null,
+    postingAgeDays: null,
+    recruiterOutreach: false,
+    portfolioViewed: null,
+    humanReviewConfirmed: null,
+    notes: "Rejected during application review. No reason provided.",
+    events: [
+      {
+        id: "event-rippling-rejected",
+        applicationId: "app-rippling",
+        status: "rejected",
+        occurredAt: "2026-08-17",
+        source: "manual",
+        note: "Rejection captured from tracked conversation; exact application date was not recorded.",
+      },
+    ],
+  },
+  {
+    id: "app-capital-one",
+    company: "Capital One",
+    role: "Principal Associate, Product Design, Design Systems",
+    status: "rejected",
+    resumeVersionId: "resume-dark",
+    source: "Company site",
+    ats: "Unknown",
+    roleLevel: "principal",
+    appliedAt: null,
+    postingAgeDays: null,
+    recruiterOutreach: false,
+    portfolioViewed: null,
+    humanReviewConfirmed: null,
+    notes: "Rejected before interview. No rejection reason captured.",
+    events: [
+      {
+        id: "event-capital-one-rejected",
+        applicationId: "app-capital-one",
+        status: "rejected",
+        occurredAt: "2026-08-17",
+        source: "manual",
+        note: "Outcome imported from the tracked application conversation.",
+      },
+    ],
+  },
+  {
+    id: "app-gusto",
+    company: "Gusto",
+    role: "Product Designer, Design Systems",
+    status: "rejected",
+    resumeVersionId: "resume-dark",
+    source: "Company site",
+    ats: "Unknown",
+    roleLevel: "mid",
+    appliedAt: null,
+    postingAgeDays: null,
+    recruiterOutreach: false,
+    portfolioViewed: null,
+    humanReviewConfirmed: null,
+    notes: "Application review; no interview. No reason provided.",
+    events: [
+      {
+        id: "event-gusto-rejected",
+        applicationId: "app-gusto",
+        status: "rejected",
+        occurredAt: "2026-08-17",
+        source: "screenshot",
+        note: "Rejection screenshot reviewed. Human review was not confirmed.",
+        confidence: 0.98,
+      },
+    ],
+  },
+];
+
+export const demoIngestions: IngestionItem[] = [
+  {
+    id: "ingestion-demo",
+    fileName: "gusto-rejection.png",
+    kind: "screenshot",
+    predictedStatus: "rejected",
+    company: "Gusto",
+    role: "Product Designer, Design Systems",
+    confidence: 0.98,
+    reviewState: "confirmed",
+    createdAt: "2026-08-17T14:20:00.000Z",
+  },
+];
